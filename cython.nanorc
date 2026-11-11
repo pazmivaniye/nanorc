@@ -1,4 +1,4 @@
-syntax "cython" "\.pyx$"
+syntax "cython" "\.p(yx|xd)$"
 header "^\s*# cython:"
 comment "#"
 
