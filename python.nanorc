@@ -40,6 +40,10 @@ color bold,lightwhite "\b__(suppress_context|traceback|truediv|trunc)__\b"
 color bold,lightwhite "\b__(type_params|unpacked|version|weakref|wrapped)__\b"
 color bold,lightwhite "\b__xor__\b"
 
+# NumPy array dunders.
+color bold,lightwhite "\b__array__\b"
+color bold,lightwhite "\b__array_(finalize|function|priority|ufunc|wrap)__\b"
+
 # Match statements.
 color bold,lightwhite "^\s*match\b"
 
