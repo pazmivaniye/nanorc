@@ -2,7 +2,8 @@ syntax "yaml" "\.(ya?ml|cff)$"
 comment "#"
 
 # Headings.
-icolor bold,lightwhite "^\s*(-\s+)?[a-z_0-9.\-]+:(\s|(\s+[|>]\s*)?$)"
+icolor bold,lightwhite "^\s*(-\s+)?[a-z_0-9.\-]+:(\s|(\s+[|>][+-]?\s*)?$)"
+color bold,lightwhite "^\s*-\s+[|>][+-]?\s*$"
 color normal,normal "^\s*-\s+|:(\s|$)"
 
 color black,white "[^ -~]"
