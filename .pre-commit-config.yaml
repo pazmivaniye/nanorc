@@ -10,7 +10,7 @@ repos:
       - id: check-shebang-scripts-are-executable
       - id: check-yaml
   - repo: https://github.com/pazmivaniye/pre-commit-hooks
-    rev: d72fc3ef4e5eda5f3d097ed770b212d8d3c03f68
+    rev: 5086ef972e78b1f5bd4574e49cd49d942c7f424a
     hooks:
       - id: check-chars
       - id: check-filenames
@@ -23,7 +23,7 @@ repos:
         name: mypy
         description: Run static code analyzer
         entry: mypy
-        language: system
+        language: unsupported
         types:
           - python
         args:
@@ -33,5 +33,5 @@ repos:
         name: check nanorc files
         description: Check NanoRC files for consistency
         entry: ./check_nanorc.py
-        language: system
+        language: unsupported_script
         files: \.nanorc$
