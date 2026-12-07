@@ -10,7 +10,7 @@ repos:
       - id: check-shebang-scripts-are-executable
       - id: check-yaml
   - repo: https://github.com/pazmivaniye/pre-commit-hooks
-    rev: 5086ef972e78b1f5bd4574e49cd49d942c7f424a
+    rev: ae40dd6853b0358f9a978935c4f699f816746c33
     hooks:
       - id: check-chars
       - id: check-filenames
@@ -27,6 +27,8 @@ repos:
         types:
           - python
         args:
+          - --python-version
+          - '3.15'
           - --strict
           - --follow-untyped-imports
       - id: check-nanorc-files

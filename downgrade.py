@@ -3,85 +3,89 @@
 
 __all__ = ['main']
 
-import re
-import sys
-from pathlib import Path
+import pathlib as _pathlib
+import re as _re
+import signal as _signal
+import sys as _sys
 
-defaultLine = 'color white,black ".*"'
-gsPattern = '(un)?set guidestripe'
-lightPattern = '(i?color) (bold,)?(italic,)?light'
-colorPattern = '(i?color) (bold,)?(italic,)?'
-normalPattern = '(i?color) normal,normal '
+_default_line = 'color white,black ".*"'
+_gs_pattern = '(un)?set guidestripe'
+_light_pattern = '(i?color) (bold,)?(italic,)?light'
+_color_pattern = '(i?color) (bold,)?(italic,)?'
+_normal_pattern = '(i?color) normal,normal '
 
-def getContents(path: Path) -> list[str]:
+def _get_contents(path: _pathlib.Path) -> list[str]:
     try:
-        with path.open() as inFile:
-            lines = inFile.read().splitlines()
+        with path.open() as in_file:
+            lines = in_file.read().splitlines()
     except Exception as e:
         raise type(e)('Failed to read from file: %s'%(e))
     if not lines:
         raise ValueError('File "%s" is empty.'%(path))
     return lines
 
-def dumpContents(path: Path, lines: list[str]) -> None:
+def _dump_contents(path: _pathlib.Path, lines: list[str]) -> None:
     try:
-        with path.open('w') as outFile:
+        with path.open('w') as out_file:
             for line in lines:
-                outFile.write(line)
-                outFile.write('\n')
+                out_file.write(line)
+                out_file.write('\n')
     except Exception as e:
         raise type(e)('Failed to write to file: %s'%(e))
 
-def downgradeMainFile(path: Path) -> None:
-    lines = getContents(path)
-    numLines = len(lines)
-    for i in range(numLines):
-        if re.match(gsPattern, lines[i]):
+def _downgrade_main_file(path: _pathlib.Path) -> None:
+    lines = _get_contents(path)
+    num_lines = len(lines)
+    for i in range(num_lines):
+        if _re.match(_gs_pattern, lines[i]):
             lines[i] = '#' + lines[i]
-    dumpContents(path, lines)
+    _dump_contents(path, lines)
 
-def downgradeSyntaxFile(path: Path) -> None:
-    lines = getContents(path)
-    if defaultLine not in lines:
-        lines.insert(1, defaultLine)
-    numLines = len(lines)
-    for i in range(numLines):
-        m = re.match(lightPattern, lines[i])
+def _downgrade_syntax_file(path: _pathlib.Path) -> None:
+    lines = _get_contents(path)
+    if _default_line not in lines:
+        lines.insert(1, _default_line)
+    num_lines = len(lines)
+    for i in range(num_lines):
+        m = _re.match(_light_pattern, lines[i])
         if m:
             lines[i] = m.group(1) + ' bright' + lines[i][m.end():]
             continue
-        m = re.match(normalPattern, lines[i])
+        m = _re.match(_normal_pattern, lines[i])
         if m:
             lines[i] = m.group(1) + ' white,black ' + lines[i][m.end():]
             continue
-        m = re.match(colorPattern, lines[i])
+        m = _re.match(_color_pattern, lines[i])
         if m:
             lines[i] = m.group(1) + ' ' + lines[i][m.end():]
-    dumpContents(path, lines)
+    _dump_contents(path, lines)
 
-def cerr(msg: str) -> None:
-    print(msg, file = sys.stderr, flush = True)
+def _cerr(msg: str) -> None:
+    print(msg, file = _sys.stderr, flush = True)
 
 def main(args: list[str] | None = None) -> int:
     if args is None:
-        args = sys.argv[1:]
+        args = _sys.argv[1:]
     if args:
-        cerr('ValueError: Script does not take arguments.')
+        _cerr('ValueError: Script does not take arguments.')
         return 1
-    dir = Path(__file__).parent
+    dir = _pathlib.Path(__file__).parent
     path = dir / 'nanorc'
     try:
-        downgradeMainFile(path)
+        _downgrade_main_file(path)
     except Exception as e:
-        cerr('%s: Failed to downgrade "%s": %s'%(type(e).__name__, path, e))
+        _cerr('%s: Failed to downgrade "%s": %s'%(type(e).__name__, path, e))
         return 1
     for path in dir.glob('*.nanorc'):
         try:
-            downgradeSyntaxFile(path)
+            _downgrade_syntax_file(path)
         except Exception as e:
-            cerr('%s: Failed to downgrade "%s": %s'%(type(e).__name__, path, e))
+            _cerr('%s: Failed to downgrade "%s": %s'%(type(e).__name__, path,
+                e))
             return 1
     return 0
 
 if __name__ == '__main__':
-    sys.exit(main())
+    if hasattr(_signal, 'SIGPIPE'):
+        _signal.signal(_signal.SIGPIPE, _signal.SIG_DFL)
+    raise SystemExit(main())
