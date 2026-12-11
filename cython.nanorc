@@ -70,4 +70,10 @@ color black,white "[^ -~]"
 # Comments.
 color italic,lightblack "(^|\s)#.*"
 
+# Docstrings.
+color italic,lightblack "^\s*\"\"\".*\"\"\"\s*$"
+color italic,lightblack start="^\s*\"\"\"" end="\"\"\"\s*$"
+color italic,lightblack "^\s*'''.*'''\s*$"
+color italic,lightblack start="^\s*'''" end="'''\s*$"
+
 color ,white "\s+$"

@@ -13,6 +13,7 @@ _gs_pattern = '(un)?set guidestripe'
 _light_pattern = '(i?color) (bold,)?(italic,)?light'
 _color_pattern = '(i?color) (bold,)?(italic,)?'
 _normal_pattern = '(i?color) normal,normal '
+_char_line = 'color black,white "[^ -~]"'
 
 def _get_contents(path: _pathlib.Path) -> list[str]:
     try:
@@ -43,6 +44,7 @@ def _downgrade_main_file(path: _pathlib.Path) -> None:
 
 def _downgrade_syntax_file(path: _pathlib.Path) -> None:
     lines = _get_contents(path)
+    lines = [n for n in lines if n != _char_line]
     if _default_line not in lines:
         lines.insert(1, _default_line)
     num_lines = len(lines)

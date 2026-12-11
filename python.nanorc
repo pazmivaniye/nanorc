@@ -55,6 +55,12 @@ color black,white "[^ -~]"
 # Comments.
 color italic,lightblack "(^|\s)#.*"
 
+# Docstrings.
+color italic,lightblack "^\s*\"\"\".*\"\"\"\s*$"
+color italic,lightblack start="^\s*\"\"\"" end="\"\"\"\s*$"
+color italic,lightblack "^\s*'''.*'''\s*$"
+color italic,lightblack start="^\s*'''" end="'''\s*$"
+
 # Shebangs.
 color bold,lightwhite "^#!.*python[0-9]*\b.*"
 
