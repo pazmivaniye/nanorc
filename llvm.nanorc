@@ -36,6 +36,7 @@ icolor normal,normal "[!%@]([a-z_.\-][a-z_0-9.\-]*|\"[^\"]*\")"
 
 # Labels.
 icolor bold,lightwhite "^\s*([a-z_.\-][a-z_0-9.\-]*|\"[^\"]*\"):\s*(;.*)?$"
+color normal,normal ":"
 
 # Other.
 color bold,lightwhite "^\s*(source_filename|target\striple)\b"
